@@ -1,26 +1,40 @@
+// Little Talkers — learning activities
+// The visual design and all CSS animations remain unchanged.
+
 const games = {
   snack: {
     title: "Snack Time!", badge: "SPEAK & ASK", character: "🐰", name: "Bunny",
     rounds: [
-      { prompt: "I'm hungry! What do you want to eat?", helper: "Try: “I want an apple!”", choices: ["🍎 Apple", "🍌 Banana", "🥕 Carrot"], targets: ["apple", "banana", "carrot"], sentence: v => `I want a ${v}!`, response: v => `Yummy! An ${v === "apple" ? "apple" : v === "orange" ? "orange" : v}! Let's have a snack!` },
-      { prompt: "Would you like milk or water?", helper: "Try: “I want some water.”", choices: ["🥛 Milk", "💧 Water", "🧃 Juice"], targets: ["milk", "water", "juice"], sentence: v => "I want " + (v === "milk" ? "some milk." : v === "water" ? "some water." : "some juice."), response: v => `Good choice! ${v[0].toUpperCase()+v.slice(1)} sounds lovely!` },
-      { prompt: "More snack, please! What shall we have?", helper: "Try: “Let's eat a banana!”", choices: ["🍓 A strawberry", "🍪 A cookie", "🍇 Grapes"], targets: ["strawberry", "cookie", "grapes"], sentence: v => `Let's eat ${v === "grapes" ? "some grapes" : "a " + v}.`, response: v => `Hooray! Let's share ${v}! Thank you, friend!` }
+      { phase: "Let's learn", prompt: "Bunny is thirsty. What would you like to ask for?", helper: "Let's practise asking politely.", choices: ["💧 Water", "🥛 Milk", "🧃 Juice"], targets: ["water", "milk", "juice"], sentence: v => v === "water" ? "Can I have some water, please?" : v === "milk" ? "Can I have some milk, please?" : "Can I have some juice, please?", response: "Thank you for asking so nicely!" },
+      { phase: "Let's learn", prompt: "Bunny is hungry. What would you like?", helper: "You can ask for something to eat.", choices: ["🍪 A cookie", "🍎 An apple", "🍌 A banana"], targets: ["cookie", "apple", "banana"], sentence: v => v === "apple" ? "Can I have an apple, please?" : v === "banana" ? "Can I have a banana, please?" : "Can I have a cookie, please?", response: "Yummy! Let's have a little snack!" },
+      { phase: "Let's learn", prompt: "Bunny needs the toilet. What can Bunny say?", helper: "Sometimes we need to tell a grown-up what we need.", choices: ["🚽 The toilet", "🧸 A teddy", "⚽ A ball"], targets: ["toilet", "teddy", "ball"], sentence: v => v === "toilet" ? "I need the toilet, please." : v === "teddy" ? "Can I have my teddy, please?" : "Can I have the ball, please?", response: "Of course! I'll help you." },
+      { phase: "Let's learn", prompt: "Oh! Bunny can't open the lunchbox. What can Bunny say?", helper: "Let's practise asking someone for help.", choices: ["🥪 Open the lunchbox", "🧩 Fix the puzzle", "🧃 Open the juice"], targets: ["lunchbox", "puzzle", "juice"], sentence: () => "Can you help me, please?", response: "Of course! We can do it together." },
+      { phase: "Your turn!", prompt: "Bunny has been running and feels thirsty. What could Bunny say?", helper: "Can you remember how to ask? Choose a picture and say it.", choices: ["💧 Water", "🍪 A cookie", "🧸 A teddy"], targets: ["water", "cookie", "teddy"], sentence: v => v === "water" ? "Can I have some water, please?" : v === "cookie" ? "Can I have a cookie, please?" : "Can I have my teddy, please?", response: "That's a lovely way to ask!" },
+      { phase: "Your turn!", prompt: "Bunny sees the cookie jar. Bunny would like a treat. What could Bunny say?", helper: "Tell Bunny what you would say in this situation.", choices: ["🍪 A cookie", "🥛 Some milk", "🍎 An apple"], targets: ["cookie", "milk", "apple"], sentence: v => v === "milk" ? "Can I have some milk, please?" : v === "apple" ? "Can I have an apple, please?" : "Can I have a cookie, please?", response: "Yummy! Thank you for asking!" },
+      { phase: "Your turn!", prompt: "Bunny needs to go to the toilet. What should Bunny tell a grown-up?", helper: "You know this one. What could Bunny say?", choices: ["🚽 The toilet", "🌳 The garden", "🛏️ Bed"], targets: ["toilet", "garden", "bed"], sentence: v => v === "toilet" ? "I need the toilet, please." : v === "garden" ? "Can we go outside, please?" : "I'm ready for bed.", response: "Well done telling me what you need!" },
+      { phase: "Your turn!", prompt: "Bunny's lunchbox is stuck. Bunny can't open it alone. What could Bunny say?", helper: "Think about what you can say when something is difficult.", choices: ["🥪 Help, please", "⚽ Let's play", "🌈 Look at that"], targets: ["help", "play", "look"], sentence: v => v === "help" ? "Can you help me, please?" : v === "play" ? "Let's play together!" : "Look at that!", response: "Of course! Friends help each other." }
     ]
   },
   shop: {
     title: "The Toy Shop", badge: "CHOOSE & TELL", character: "🐻", name: "Bear",
     rounds: [
-      { prompt: "I have two cars! Which one do you want?", helper: "Try: “I want the blue car!”", choices: ["🔵 Blue car", "🔴 Red car", "🟡 Yellow car"], targets: ["blue", "red", "yellow"], sentence: v => `I want the ${v} car.`, response: v => `The ${v} car! Vroom, vroom! Let's drive!` },
-      { prompt: "What would you like to play with?", helper: "Try: “I want a teddy bear.”", choices: ["🧸 Teddy bear", "⚽ Ball", "🧱 Blocks"], targets: ["teddy", "bear", "ball", "blocks"], sentence: v => v === "blocks" ? "I want some blocks." : `I want a ${v === "teddy" ? "teddy bear" : v}.`, response: v => `Great choice! Let's play together!` },
-      { prompt: "Oh! The toys are all mixed up. What do you want now?", helper: "Try: “Can I have the ball?”", choices: ["⚽ The ball", "🪁 The kite", "🚂 The train"], targets: ["ball", "kite", "train"], sentence: v => `Can I have ${v === "kite" ? "the kite" : "the " + v}?`, response: v => `Of course! Here you go. Let's play!` }
+      { phase: "Let's learn", prompt: "Bear is playing with a ball. You would like a turn too!", helper: "Let's learn a kind way to ask.", choices: ["⚽ The ball", "🚗 The car", "🧸 The teddy"], targets: ["ball", "car", "teddy"], sentence: () => "Can I have a turn, please?", response: "Of course! It's your turn!" },
+      { phase: "Let's learn", prompt: "Bear is building a tower. You want to play together.", helper: "What could you say to invite Bear to play?", choices: ["🧱 Build together", "🚂 Play trains", "🎨 Draw together"], targets: ["build", "trains", "draw"], sentence: () => "Let's play together!", response: "Yes! Playing together is fun!" },
+      { phase: "Let's learn", prompt: "Bear's blocks have fallen down. Bear needs a little help.", helper: "Let's practise offering help.", choices: ["🧱 The blocks", "🧸 The teddy", "🚗 The car"], targets: ["blocks", "teddy", "car"], sentence: () => "Can I help you?", response: "Thank you! That's so kind." },
+      { phase: "Your turn!", prompt: "Bear has the toy you want. How could you ask for a turn?", helper: "Choose the toy, then ask Bear in your own words.", choices: ["🚂 The train", "⚽ The ball", "🪁 The kite"], targets: ["train", "ball", "kite"], sentence: () => "Can I have a turn, please?", response: "Yes! Let's take turns." },
+      { phase: "Your turn!", prompt: "Bear is playing alone. You want to join in. What could you say?", helper: "Can you invite Bear to play?", choices: ["🧱 Build a tower", "🎨 Draw a picture", "🚗 Play cars"], targets: ["tower", "draw", "cars"], sentence: () => "Can I play too?", response: "Of course! Come and play!" },
+      { phase: "Your turn!", prompt: "Bear can't reach a toy on the shelf. What could you say?", helper: "Think of a kind thing you could say to Bear.", choices: ["🤝 Offer help", "🎵 Sing a song", "👋 Say goodbye"], targets: ["help", "song", "goodbye"], sentence: () => "Can I help you?", response: "Thank you, friend. You are very helpful!" }
     ]
   },
   adventure: {
     title: "Fox's Adventure", badge: "LOOK & DESCRIBE", character: "🦊", name: "Fox",
     rounds: [
-      { prompt: "Oh no! Where is my ball?", helper: "Look carefully. Try: “It's under the tree!”", choices: ["🌳 Under the tree", "🪑 On the chair", "🌼 By the flowers"], targets: ["tree", "chair", "flowers"], sentence: v => v === "tree" ? "It's under the tree!" : v === "chair" ? "It's on the chair!" : "It's by the flowers!", response: v => `You found it! My ball! Thank you for helping me!` },
-      { prompt: "Look at that animal! What is it?", helper: "Try: “It's a little bird.”", choices: ["🐦 A bird", "🐸 A frog", "🐱 A cat"], targets: ["bird", "frog", "cat"], sentence: v => `It's a ${v === "frog" ? "frog" : v === "cat" ? "cat" : "bird"}.`, response: v => `Yes! A lovely ${v}! Hello, little friend!` },
-      { prompt: "The sky is changing. What can you see?", helper: "Try: “I can see the sun!”", choices: ["☀️ The sun", "☁️ A cloud", "🌈 A rainbow"], targets: ["sun", "cloud", "rainbow"], sentence: v => `I can see ${v === "sun" ? "the sun" : v === "cloud" ? "a cloud" : "a rainbow"}!`, response: v => `Wow! What a beautiful day for an adventure!` }
+      { phase: "Let's explore", prompt: "Fox has lost the ball! Where shall we look first?", helper: "Look at the pictures and tell Fox where it is.", choices: ["🌳 Under the tree", "🪑 On the chair", "🌼 By the flowers"], targets: ["tree", "chair", "flowers"], sentence: v => v === "chair" ? "It's on the chair!" : v === "flowers" ? "It's by the flowers!" : "It's under the tree!", response: "Let's go and look there!" },
+      { phase: "Let's explore", prompt: "We can't see the ball. Where should we look next?", helper: "Let's make a little plan together.", choices: ["🌿 Behind the bush", "🏡 Inside the house", "🌸 Next to the flowers"], targets: ["bush", "house", "flowers"], sentence: v => v === "house" ? "Let's look inside the house!" : v === "flowers" ? "Let's look next to the flowers!" : "Let's look behind the bush!", response: "Good idea! Let's go!" },
+      { phase: "Let's explore", prompt: "Hooray! We found something. What did Fox find?", helper: "Tell Fox what you can see.", choices: ["⚽ A ball", "🍂 A leaf", "🎩 A hat"], targets: ["ball", "leaf", "hat"], sentence: v => v === "leaf" ? "I found a leaf!" : v === "hat" ? "I found a hat!" : "I found the ball!", response: "You found it! Thank you, friend!" },
+      { phase: "Your turn!", prompt: "Fox can hear a bird but can't see it. What can Fox say?", helper: "Describe what you can see or hear.", choices: ["🐦 A bird", "🐸 A frog", "🐱 A cat"], targets: ["bird", "frog", "cat"], sentence: v => "I can see a " + v + "!", response: "What a lovely little animal!" },
+      { phase: "Your turn!", prompt: "Oh dear, it's starting to rain! What should Fox do?", helper: "Tell Fox what you think is a good idea.", choices: ["🏡 Go inside", "☂️ Get an umbrella", "🌳 Stay under a tree"], targets: ["inside", "umbrella", "tree"], sentence: v => v === "umbrella" ? "Let's get an umbrella!" : v === "tree" ? "Let's stand under the tree!" : "Let's go inside!", response: "Good thinking! Let's keep dry." },
+      { phase: "Your turn!", prompt: "Fox has found the ball and is very happy. Tell Fox how you feel!", helper: "You can use 'I feel...' to talk about yourself.", choices: ["😊 Happy", "😴 Tired", "🤗 Excited"], targets: ["happy", "tired", "excited"], sentence: v => "I feel " + v + "!", response: "Thank you for telling me how you feel!" }
     ]
   }
 };
@@ -29,7 +43,7 @@ const $ = id => document.getElementById(id);
 const modal = $("gameModal"), title = $("gameTitle"), character = $("character"), promptText = $("prompt");
 const helper = $("helper"), choices = $("choices"), status = $("speechStatus"), feedback = $("feedback");
 const micBtn = $("micBtn"), nextBtn = $("nextBtn"), hintBtn = $("hintBtn");
-let currentGame = null, round = 0, selected = null, recognition = null, listening = false, soundOn = true;
+let currentGame = null, round = 0, selected = null, recognition = null, listening = false, soundOn = true, finished = false;
 const supported = "SpeechRecognition" in window || "webkitSpeechRecognition" in window;
 const clean = s => (s || "").toLowerCase().replace(/[.,!?']/g, " ").replace(/\s+/g, " ").trim();
 
@@ -76,7 +90,8 @@ function startListening() {
   try { recognition.start(); } catch (_) { status.textContent = "Let's use the pictures to play this round."; }
 }
 function openGame(key) {
-  currentGame = games[key]; round = 0;
+  currentGame = games[key]; round = 0; finished = false;
+  nextBtn.textContent = "Next adventure →";
   modal.classList.remove("hidden");
   document.body.style.overflow = "hidden";
   renderRound();
@@ -87,10 +102,10 @@ function closeGame() {
   modal.classList.add("hidden"); document.body.style.overflow = "";
 }
 function renderRound() {
-  stopListening(); selected = null;
+  stopListening(); selected = null; finished = false;
   const data = currentGame.rounds[round];
-  $("gameBadge").textContent = currentGame.badge;
-  $("roundCount").textContent = `Round ${round + 1} of ${currentGame.rounds.length}`;
+  $("gameBadge").textContent = data.phase.toUpperCase();
+  $("roundCount").textContent = "Round " + (round + 1) + " of " + currentGame.rounds.length;
   title.textContent = currentGame.title; character.textContent = currentGame.character;
   promptText.textContent = data.prompt; helper.textContent = data.helper;
   choices.innerHTML = ""; feedback.classList.add("hidden"); nextBtn.classList.add("hidden");
@@ -99,7 +114,7 @@ function renderRound() {
     const b = document.createElement("button"); b.className = "choice-btn"; b.textContent = choice;
     b.addEventListener("click", () => choose(i, true)); choices.appendChild(b);
   });
-  speak(`${currentGame.name} says: ${data.prompt}`);
+  speak(currentGame.name + " says: " + data.prompt);
 }
 function choose(i, announce) {
   selected = i;
@@ -108,43 +123,46 @@ function choose(i, announce) {
   const label = data.choices[i].replace(/^[^\p{L}\p{N}]+/u, "").trim();
   const target = data.targets[i] || data.targets[0];
   const sentence = data.sentence(target);
-  status.textContent = `Your picture: ${label}. Can you say, “${sentence}”`;
-  if (announce) speak(`You chose ${label}. Can you say, ${sentence}`);
-  feedback.classList.remove("hidden");
-  feedback.textContent = `💛 Try saying: “${sentence}”`;
-  nextBtn.classList.remove("hidden");
+  const recallPhase = data.phase === "Your turn!";
+  if (!recallPhase) {
+    status.textContent = "Your picture: " + label + ". Can you say, “" + sentence + "”";
+    feedback.classList.remove("hidden");
+    feedback.textContent = "💛 Try saying: “" + sentence + "”";
+    nextBtn.classList.remove("hidden");
+    if (announce) speak("You chose " + label + ". Can you say, " + sentence);
+  } else {
+    status.textContent = "Your picture: " + label + ". What could you say to " + currentGame.name + "?";
+    feedback.classList.remove("hidden");
+    feedback.textContent = "💛 Can you ask or tell your friend in your own words?";
+    nextBtn.classList.add("hidden");
+    if (announce) speak("You chose " + label + ". What could you say?");
+  }
 }
 function evaluateSpeech(heard) {
   const data = currentGame.rounds[round];
   const spoken = clean(heard);
-  const matchedIndex = data.choices.findIndex((_, i) => {
-    const target = data.targets[i] || data.targets[0];
-    return spoken.includes(clean(target)) || spoken.includes(clean(data.choices[i].replace(/^[^\p{L}\p{N}]+/u, "")));
+  const matchedIndex = data.choices.findIndex((choice, i) => {
+    const target = clean(data.targets[i] || data.targets[0]);
+    const label = clean(choice.replace(/^[^\p{L}\p{N}]+/u, ""));
+    return spoken.includes(target) || spoken.includes(label);
   });
   if (matchedIndex >= 0) {
     selected = matchedIndex;
     [...choices.children].forEach((b, n) => b.classList.toggle("selected", n === selected));
-    const target = data.targets[selected] || data.targets[0];
-    const expected = clean(data.sentence(target));
-    const phraseLike = spoken.split(" ").length >= 2;
-    feedback.classList.remove("hidden");
-    if (phraseLike || spoken.includes("i want") || spoken.includes("it's") || spoken.includes("can i") || spoken.includes("let's")) {
-      feedback.textContent = `🌟 Lovely talking! ${currentGame.name} says: “${data.response(target)}”`;
-      status.textContent = `I heard: “${heard}”`;
-      speak(`Well done! ${data.response(target)}`);
-      nextBtn.classList.remove("hidden");
-    } else {
-      feedback.textContent = `💛 I heard you! Can you tell me a little more? Try: “${data.sentence(target)}”`;
-      status.textContent = `I heard: “${heard}”`;
-      speak(`I heard you say ${target}. Can you say, ${data.sentence(target)}`);
-      nextBtn.classList.remove("hidden");
-    }
-  } else {
-    status.textContent = `I heard: “${heard}”. Let's try again or choose a picture.`;
-    feedback.classList.remove("hidden");
-    feedback.textContent = `You're doing great for trying! You can tap a picture, then try the little sentence.`;
-    speak("Thank you for trying! Let's choose a picture and say it together.");
   }
+  const target = data.targets[selected === null ? Math.max(0, matchedIndex) : selected] || data.targets[0];
+  const sentence = data.sentence(target);
+  const phraseLike = spoken.split(" ").filter(Boolean).length >= 2;
+  feedback.classList.remove("hidden");
+  status.textContent = "I heard: “" + heard + "”";
+  if (phraseLike) {
+    feedback.textContent = "🌟 Lovely talking! " + currentGame.name + " says: “" + data.response + "”";
+    speak("Well done! " + data.response);
+  } else {
+    feedback.textContent = "💛 I heard you! Let's make it a little longer: “" + sentence + "”";
+    speak("I heard you! You could say, " + sentence);
+  }
+  nextBtn.classList.remove("hidden");
 }
 function showHint() {
   const data = currentGame.rounds[round];
@@ -152,9 +170,21 @@ function showHint() {
   const target = data.targets[i] || data.targets[0];
   const sentence = data.sentence(target);
   feedback.classList.remove("hidden");
-  feedback.textContent = `💡 Listen first, then try: “${sentence}”`;
+  feedback.textContent = "💡 Listen first, then try: “" + sentence + "”";
   status.textContent = "You can say it with me!";
-  speak(`You can say, ${sentence}. ${sentence}`);
+  speak("You can say, " + sentence + ". " + sentence);
+  nextBtn.classList.remove("hidden");
+}
+function finishGame() {
+  finished = true; stopListening();
+  title.textContent = "You did it!"; character.textContent = "🎉";
+  promptText.textContent = "You helped your friend and used your English!";
+  helper.textContent = "Every little word helps you grow.";
+  choices.innerHTML = ""; feedback.classList.remove("hidden");
+  feedback.textContent = "🌟 Hooray! Let's play another adventure when you're ready.";
+  status.textContent = "You were a brilliant helper!";
+  nextBtn.textContent = "Choose another game"; nextBtn.classList.remove("hidden");
+  speak("Hooray! You were a brilliant helper. Let's play again soon!");
 }
 document.querySelectorAll("[data-game]").forEach(b => b.addEventListener("click", () => openGame(b.dataset.game)));
 $("startBtn").addEventListener("click", () => $("games").scrollIntoView({behavior:"smooth"}));
@@ -163,20 +193,9 @@ modal.addEventListener("click", e => { if (e.target === modal) closeGame(); });
 micBtn.addEventListener("click", () => listening ? stopListening() : startListening());
 hintBtn.addEventListener("click", showHint);
 nextBtn.addEventListener("click", () => {
+  if (finished) { closeGame(); $("games").scrollIntoView({behavior:"smooth"}); return; }
   if (round < currentGame.rounds.length - 1) { round++; renderRound(); }
-  else {
-    stopListening(); title.textContent = "You did it!"; character.textContent = "🎉";
-    promptText.textContent = "You helped your friend and used your English!";
-    helper.textContent = "Every little word helps you grow.";
-    choices.innerHTML = ""; feedback.classList.remove("hidden");
-    feedback.textContent = "🌟 Hooray! Let's play another adventure when you're ready.";
-    status.textContent = "You were a brilliant helper!";
-    nextBtn.textContent = "Choose another game"; nextBtn.classList.remove("hidden");
-    nextBtn.onclick = () => { nextBtn.onclick = null; closeGame(); $("games").scrollIntoView({behavior:"smooth"}); };
-    speak("Hooray! You were a brilliant helper. Let's play again soon!");
-    return;
-  }
-  nextBtn.textContent = "Next adventure →";
+  else finishGame();
 });
 $("soundToggle").addEventListener("click", () => {
   soundOn = !soundOn;
