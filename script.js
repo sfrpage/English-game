@@ -185,6 +185,16 @@ function evaluateSpeech(heard) {
   const phraseLike = spoken.split(" ").filter(Boolean).length >= 2;
   feedback.classList.remove("hidden");
   status.textContent = "I heard: “" + heard + "”";
+  if (currentGame === games.duckling) {
+    const correct = spoken.includes(clean(data.answer));
+    feedback.textContent = correct
+      ? "🌟 Yes! You said it in English. " + data.response
+      : "💛 Good try! In English, we say: “" + data.sentence(data.answer) + "”. Let's say it together.";
+    speak(correct ? "Yes! " + data.response : "Good try. You can say, " + data.sentence(data.answer));
+    nextBtn.textContent = "Next word →";
+    nextBtn.classList.remove("hidden");
+    return;
+  }
   if (phraseLike) {
     feedback.textContent = "🌟 Lovely talking! " + currentGame.name + " says: “" + data.response + "”";
     speak("Well done! " + data.response);
