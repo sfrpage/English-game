@@ -134,7 +134,8 @@ function choose(i, announce) {
     status.textContent = "Your picture: " + label + ". What could you say to " + currentGame.name + "?";
     feedback.classList.remove("hidden");
     feedback.textContent = "💛 Can you ask or tell your friend in your own words?";
-    nextBtn.classList.add("hidden");
+    nextBtn.textContent = "I\u2019ve had a go →";
+    nextBtn.classList.remove("hidden");
     if (announce) speak("You chose " + label + ". What could you say?");
   }
 }
