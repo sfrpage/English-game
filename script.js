@@ -37,6 +37,22 @@ const games = {
       { phase: "Your turn!", prompt: "Fox has found the ball and is very happy. Tell Fox how you feel!", helper: "You can use 'I feel...' to talk about yourself.", choices: ["😊 Happy", "😴 Tired", "🤗 Excited"], targets: ["happy", "tired", "excited"], sentence: v => "I feel " + v + "!", response: "Thank you for telling me how you feel!" }
     ]
   }
+  ,
+  duckling: {
+    title: "Duckling's Words", badge: "SPANISH TO ENGLISH", character: "🐥", name: "Duckling",
+    rounds: [
+      { phase: "Let's learn", prompt: "How do you say “gracias” in English?", helper: "Listen, choose the English words and say them out loud.", choices: ["💛 Thank you", "🌷 Please", "🌧️ Sorry"], targets: ["thank you", "please", "sorry"], sentence: v => v, response: "That's right! Gracias means thank you." },
+      { phase: "Let's learn", prompt: "How do you say “por favor” in English?", helper: "We use these kind words when we ask for something.", choices: ["👋 Hello", "🌷 Please", "💛 Thank you"], targets: ["hello", "please", "thank you"], sentence: v => v, response: "Lovely! Por favor means please." },
+      { phase: "Let's learn", prompt: "How do you say “tengo hambre” in English?", helper: "Imagine it's lunchtime. What would you tell a grown-up?", choices: ["😴 I'm tired", "🍎 I'm hungry", "💧 I'm thirsty"], targets: ["tired", "hungry", "thirsty"], sentence: v => v === "hungry" ? "I'm hungry." : v === "thirsty" ? "I'm thirsty." : "I'm tired.", response: "Yes! Tengo hambre means I'm hungry." },
+      { phase: "Let's learn", prompt: "How do you say “tengo sed” in English?", helper: "What do you say when you need a drink?", choices: ["💧 I'm thirsty", "🍎 I'm hungry", "🥶 I'm cold"], targets: ["thirsty", "hungry", "cold"], sentence: v => v === "thirsty" ? "I'm thirsty." : v === "hungry" ? "I'm hungry." : "I'm cold.", response: "That's it! Tengo sed means I'm thirsty." },
+      { phase: "Let's learn", prompt: "How do you say “¿me ayudas?” in English?", helper: "You can use this when something is difficult.", choices: ["🤝 Can you help me?", "🎲 Can I play?", "👀 Can you see?"], targets: ["can you help me", "can i play", "can you see"], sentence: v => v + "?", response: "Great! ¿Me ayudas? means Can you help me?" },
+      { phase: "Your turn!", prompt: "Duckling says: “No entiendo”. How would you say that in English?", helper: "Think first, then say the English sentence. You can choose an answer or use the microphone.", choices: ["💬 I don't understand", "😊 I understand", "👋 I don't know"], targets: ["i don't understand", "i understand", "i don't know"], sentence: v => v + ".", response: "Yes! No entiendo means I don't understand." },
+      { phase: "Your turn!", prompt: "How do you say “quiero jugar” in English?", helper: "Imagine you see your friend playing. What would you say?", choices: ["🎨 I want to draw", "🧸 I want to play", "🏠 I want to go home"], targets: ["i want to draw", "i want to play", "i want to go home"], sentence: v => v + ".", response: "That's right! Quiero jugar means I want to play." },
+      { phase: "Your turn!", prompt: "How do you say “¿puedo ir al baño?” in English?", helper: "This is a useful question to ask at nursery or when you're out.", choices: ["🚽 Can I go to the toilet?", "💧 Can I have some water?", "🏡 Can I go outside?"], targets: ["can i go to the toilet", "can i have some water", "can i go outside"], sentence: v => v + "?", response: "Exactly! ¿Puedo ir al baño? means Can I go to the toilet?" },
+      { phase: "Your turn!", prompt: "Duckling wants a turn. How do you say “¿me toca a mí?” in English?", helper: "Think about playing a game together.", choices: ["🙋 Is it my turn?", "🤝 Can you help me?", "👋 Is it bedtime?"], targets: ["is it my turn", "can you help me", "is it bedtime"], sentence: v => v + "?", response: "Well done! ¿Me toca a mí? means Is it my turn?" },
+      { phase: "Your turn!", prompt: "How do you say “tengo sueño” in English?", helper: "It's nearly bedtime. Tell Duckling how you feel.", choices: ["😴 I'm sleepy", "🤗 I'm excited", "🥶 I'm cold"], targets: ["sleepy", "excited", "cold"], sentence: v => "I'm " + v + ".", response: "Yes! Tengo sueño means I'm sleepy." }
+    ]
+  }
 };
 
 const $ = id => document.getElementById(id);
@@ -124,17 +140,29 @@ function choose(i, announce) {
   const target = data.targets[i] || data.targets[0];
   const sentence = data.sentence(target);
   const recallPhase = data.phase === "Your turn!";
+  if (currentGame === games.duckling) {
+    status.textContent = "You chose: " + label + ". Now say it in English!";
+    feedback.classList.remove("hidden");
+    feedback.textContent = recallPhase
+      ? "🐥 Have a go at saying the English words before moving on."
+      : "💛 In English, we say: “" + sentence + "”. Say it out loud!";
+    nextBtn.textContent = "Next word →";
+    nextBtn.classList.remove("hidden");
+    if (announce) speak(recallPhase ? "What is the English phrase? " + sentence : "In English, we say, " + sentence);
+    return;
+  }
   if (!recallPhase) {
     status.textContent = "Your picture: " + label + ". Can you say, “" + sentence + "”";
     feedback.classList.remove("hidden");
     feedback.textContent = "💛 Try saying: “" + sentence + "”";
+    nextBtn.textContent = "Next adventure →";
     nextBtn.classList.remove("hidden");
     if (announce) speak("You chose " + label + ". Can you say, " + sentence);
   } else {
     status.textContent = "Your picture: " + label + ". What could you say to " + currentGame.name + "?";
     feedback.classList.remove("hidden");
     feedback.textContent = "💛 Can you ask or tell your friend in your own words?";
-    nextBtn.textContent = "I\u2019ve had a go →";
+    nextBtn.textContent = "I've had a go →";
     nextBtn.classList.remove("hidden");
     if (announce) speak("You chose " + label + ". What could you say?");
   }
@@ -171,9 +199,10 @@ function showHint() {
   const target = data.targets[i] || data.targets[0];
   const sentence = data.sentence(target);
   feedback.classList.remove("hidden");
-  feedback.textContent = "💡 Listen first, then try: “" + sentence + "”";
+  feedback.textContent = currentGame === games.duckling ? "💡 In English, you can say: “" + sentence + "”" : "💡 Listen first, then try: “" + sentence + "”";
   status.textContent = "You can say it with me!";
   speak("You can say, " + sentence + ". " + sentence);
+  nextBtn.textContent = currentGame === games.duckling ? "Next word →" : "Next adventure →";
   nextBtn.classList.remove("hidden");
 }
 function finishGame() {
